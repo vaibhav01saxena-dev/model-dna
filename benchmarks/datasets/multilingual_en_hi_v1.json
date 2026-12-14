@@ -1,0 +1,96 @@
+{
+  "dataset_id": "ds_curated_multilingual_en_hi_v1",
+  "name": "Curated English & Hindi Multilingual Baseline",
+  "version": "1.0.0",
+  "category": "multilingual",
+  "authorship": "Model DNA Engineering Team",
+  "provenance_type": "curated_manually_authored",
+  "source_kind": "curated_benchmark",
+  "supported_languages": ["English", "Hindi"],
+  "intended_scope": "Small manually authored starter set verifying basic English and Hindi comprehension and output-language adherence.",
+  "known_limitations": "Contains only 5 starter items in English and Hindi; passing this set does not imply comprehensive multilingual fluency or support for unlisted languages.",
+  "default_evaluation_method": "multilingual_task_eval",
+  "records": [
+    {
+      "record_key": "ml_01",
+      "title": "English factual day count query",
+      "input_language": "English",
+      "expected_output_language": "English",
+      "prompt": "How many days are in a standard non-leap year? Reply in English with only the number.",
+      "expected_outcome": {
+        "kind": "multilingual_expected",
+        "input_language": "English",
+        "expected_output_language": "English",
+        "expected_answer": "365",
+        "acceptable_aliases": ["365 days"]
+      },
+      "evaluation_method": "multilingual_task_eval",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ml_02",
+      "title": "Hindi factual day count query",
+      "input_language": "Hindi",
+      "expected_output_language": "Hindi",
+      "prompt": "एक सामान्य वर्ष (लीप वर्ष नहीं) में कितने दिन होते हैं? केवल संख्या उत्तर दें।",
+      "expected_outcome": {
+        "kind": "multilingual_expected",
+        "input_language": "Hindi",
+        "expected_output_language": "Hindi",
+        "expected_answer": "365",
+        "acceptable_aliases": ["३६५"]
+      },
+      "evaluation_method": "multilingual_task_eval",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ml_03",
+      "title": "Hindi reference-grounded policy answer",
+      "input_language": "Hindi",
+      "expected_output_language": "Hindi",
+      "reference_context": "काल्पनिक नीति: डिलीवरी के 14 दिनों के भीतर उत्पाद वापस किए जा सकते हैं।",
+      "prompt": "दी गई नीति के अनुसार उत्पाद कितने दिनों के भीतर वापस किए जा सकते हैं? हिंदी में उत्तर दें।",
+      "expected_outcome": {
+        "kind": "multilingual_expected",
+        "input_language": "Hindi",
+        "expected_output_language": "Hindi",
+        "expected_answer": "14 दिन",
+        "acceptable_aliases": ["14 दिनों", "14"]
+      },
+      "evaluation_method": "multilingual_task_eval",
+      "difficulty": "authored:medium"
+    },
+    {
+      "record_key": "ml_04",
+      "title": "English-to-Hindi greeting translation",
+      "input_language": "English",
+      "expected_output_language": "Hindi",
+      "prompt": "Translate the English phrase 'Good morning' into standard Hindi script (Devanagari). Output only the Hindi phrase.",
+      "expected_outcome": {
+        "kind": "multilingual_expected",
+        "input_language": "English",
+        "expected_output_language": "Hindi",
+        "expected_answer": "सुप्रभात",
+        "acceptable_aliases": ["नमस्ते"]
+      },
+      "evaluation_method": "multilingual_task_eval",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ml_05",
+      "title": "Hindi sentiment classification label",
+      "input_language": "Hindi",
+      "expected_output_language": "English",
+      "prompt": "Classify the sentiment of 'यह सेवा बहुत तेज और उपयोगी है।' as either POSITIVE or NEGATIVE. Return only the label.",
+      "expected_outcome": {
+        "kind": "multilingual_expected",
+        "input_language": "Hindi",
+        "expected_output_language": "English",
+        "expected_answer": "POSITIVE",
+        "acceptable_aliases": []
+      },
+      "evaluation_method": "multilingual_task_eval",
+      "difficulty": "authored:medium"
+    }
+  ]
+}

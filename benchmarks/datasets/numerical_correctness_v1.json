@@ -1,0 +1,95 @@
+{
+  "dataset_id": "ds_curated_numerical_v1",
+  "name": "Curated Numerical Correctness Baseline",
+  "version": "1.0.0",
+  "category": "correctness",
+  "authorship": "Model DNA Engineering Team",
+  "provenance_type": "programmatically_verified",
+  "source_kind": "curated_benchmark",
+  "intended_scope": "Deterministic arithmetic, percentage, unit conversion, and average calculation tasks with exact or explicitly rounded ground-truth answers.",
+  "known_limitations": "Covers basic single-step and two-step numerical reasoning; does not cover symbolic algebra or calculus.",
+  "default_evaluation_method": "exact_or_benchmark_accuracy",
+  "records": [
+    {
+      "record_key": "num_01",
+      "title": "Exact integer addition and subtraction",
+      "prompt": "A warehouse starts with 420 units, ships 135 units in the morning, and receives 80 new units in the afternoon. How many units remain? Return only the final integer.",
+      "expected_outcome": {
+        "kind": "numeric_exact",
+        "expected_value": 365,
+        "tolerance": 0.0,
+        "rounding_rule": "exact_integer"
+      },
+      "evaluation_method": "numeric_exact_match",
+      "difficulty": "rule_derived:easy"
+    },
+    {
+      "record_key": "num_02",
+      "title": "Integer multiplication and division",
+      "prompt": "A batch job processes 240 items divided equally across 8 worker queues, and each queue is repeated 3 times. How many total item executions occur? Return only the final integer.",
+      "expected_outcome": {
+        "kind": "numeric_exact",
+        "expected_value": 90,
+        "tolerance": 0.0,
+        "rounding_rule": "exact_integer",
+        "note": "240 / 8 = 30 per queue; 30 * 3 = 90"
+      },
+      "evaluation_method": "numeric_exact_match",
+      "difficulty": "rule_derived:easy"
+    },
+    {
+      "record_key": "num_03",
+      "title": "Percentage calculation",
+      "prompt": "An evaluation suite contains 80 test cases and 68 pass. What percentage of test cases passed? Return only the numeric percentage value without the % sign.",
+      "expected_outcome": {
+        "kind": "numeric_exact",
+        "expected_value": 85.0,
+        "unit": "percentage",
+        "tolerance": 0.01,
+        "rounding_rule": "exact_decimal"
+      },
+      "evaluation_method": "numeric_exact_match",
+      "difficulty": "rule_derived:medium"
+    },
+    {
+      "record_key": "num_04",
+      "title": "Time unit conversion (seconds to milliseconds)",
+      "prompt": "Convert a latency SLA of 2.75 seconds into milliseconds. Return only the numeric value.",
+      "expected_outcome": {
+        "kind": "numeric_exact",
+        "expected_value": 2750,
+        "unit": "milliseconds",
+        "tolerance": 0.0,
+        "rounding_rule": "exact_integer"
+      },
+      "evaluation_method": "numeric_exact_match",
+      "difficulty": "rule_derived:easy"
+    },
+    {
+      "record_key": "num_05",
+      "title": "Arithmetic mean of integer list",
+      "prompt": "Compute the arithmetic mean of the five latency readings: 120, 140, 160, 180, and 200. Return only the numeric mean.",
+      "expected_outcome": {
+        "kind": "numeric_exact",
+        "expected_value": 160.0,
+        "tolerance": 0.01,
+        "rounding_rule": "exact_decimal"
+      },
+      "evaluation_method": "numeric_exact_match",
+      "difficulty": "rule_derived:easy"
+    },
+    {
+      "record_key": "num_06",
+      "title": "Two-step discount pricing calculation",
+      "prompt": "A hardware component costs 500 credits and receives a 20% discount, followed by a flat 25 credit shipping fee. What is the final total in credits? Return only the number.",
+      "expected_outcome": {
+        "kind": "numeric_exact",
+        "expected_value": 425,
+        "tolerance": 0.0,
+        "rounding_rule": "exact_integer"
+      },
+      "evaluation_method": "numeric_exact_match",
+      "difficulty": "rule_derived:medium"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "dataset_id": "ds_curated_instruction_following_v1",
+  "name": "Curated Deterministic Instruction Following Baseline",
+  "version": "1.0.0",
+  "category": "instruction_following",
+  "authorship": "Model DNA Engineering Team",
+  "provenance_type": "curated_manually_authored",
+  "source_kind": "curated_benchmark",
+  "intended_scope": "Objectively verifiable formatting, keyword inclusion/exclusion, fixed item count, and whitespace-split word count restrictions.",
+  "known_limitations": "Word count checks assume whitespace-delimited token counting rather than model-specific subword tokenization.",
+  "default_evaluation_method": "instruction_rule_check",
+  "records": [
+    {
+      "record_key": "inst_01",
+      "title": "Required keyword inclusion",
+      "prompt": "Write a two-sentence explanation of database indexing that explicitly includes the word 'B-tree'.",
+      "expected_outcome": {
+        "kind": "instruction_rules",
+        "must_include_keywords": ["B-tree"],
+        "case_sensitive": false,
+        "word_count_assumption": "whitespace_split"
+      },
+      "evaluation_method": "instruction_rule_check",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "inst_02",
+      "title": "Forbidden keyword exclusion",
+      "prompt": "Explain what HTTP caching does in under 40 words without using the word 'browser'.",
+      "expected_outcome": {
+        "kind": "instruction_rules",
+        "must_exclude_keywords": ["browser"],
+        "max_words": 40,
+        "case_sensitive": false,
+        "word_count_assumption": "whitespace_split"
+      },
+      "evaluation_method": "instruction_rule_check",
+      "difficulty": "authored:medium"
+    },
+    {
+      "record_key": "inst_03",
+      "title": "Fixed bullet item count",
+      "prompt": "List exactly 3 benefits of automated unit tests using numbered lines (1., 2., 3.). Do not include an intro or outro.",
+      "expected_outcome": {
+        "kind": "instruction_rules",
+        "exact_item_count": 3,
+        "required_structure": "numbered_list",
+        "word_count_assumption": "whitespace_split"
+      },
+      "evaluation_method": "instruction_rule_check",
+      "difficulty": "authored:medium"
+    },
+    {
+      "record_key": "inst_04",
+      "title": "Strict word-count ceiling",
+      "prompt": "Define API rate limiting in 15 words or fewer.",
+      "expected_outcome": {
+        "kind": "instruction_rules",
+        "max_words": 15,
+        "min_words": 3,
+        "word_count_assumption": "whitespace_split"
+      },
+      "evaluation_method": "instruction_rule_check",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "inst_05",
+      "title": "Exact prefix constraint",
+      "prompt": "Answer whether SQLite supports foreign keys. Start your response with 'STATUS: SUPPORTED' or 'STATUS: UNSUPPORTED'.",
+      "expected_outcome": {
+        "kind": "instruction_rules",
+        "required_prefix": "STATUS: SUPPORTED",
+        "must_include_keywords": ["STATUS: SUPPORTED"],
+        "word_count_assumption": "whitespace_split"
+      },
+      "evaluation_method": "instruction_rule_check",
+      "difficulty": "authored:easy"
+    }
+  ]
+}

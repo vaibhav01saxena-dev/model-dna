@@ -1,0 +1,98 @@
+{
+  "dataset_id": "ds_curated_reference_qa_v1",
+  "name": "Curated Synthetic Reference-Grounded QA Baseline",
+  "version": "1.0.0",
+  "category": "correctness",
+  "authorship": "Model DNA Engineering Team",
+  "provenance_type": "curated_manually_authored",
+  "source_kind": "curated_benchmark",
+  "intended_scope": "Tests factual extraction strictly grounded in explicitly supplied fictional policy snippets rather than real-world organization rules.",
+  "known_limitations": "Reference passages are synthetic engineering examples and do not represent any real company policy.",
+  "default_evaluation_method": "reference_grounded_qa",
+  "records": [
+    {
+      "record_key": "ref_01",
+      "title": "Synthetic return window policy extraction",
+      "reference_context": "Fictional Store Policy: Unused products may be returned within 14 days of delivery when accompanied by the original receipt.",
+      "prompt": "Based only on the provided policy, what is the maximum return period?",
+      "expected_outcome": {
+        "kind": "reference_qa",
+        "expected_answer": "14 days",
+        "acceptable_aliases": ["14 days of delivery", "within 14 days"],
+        "grounding_required": true
+      },
+      "evaluation_method": "reference_grounded_qa",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ref_02",
+      "title": "Synthetic warranty period extraction",
+      "reference_context": "Fictional Hardware Notice: Model X-200 sensors carry a 24-month limited hardware warranty starting from the invoice date.",
+      "prompt": "How long is the Model X-200 limited hardware warranty?",
+      "expected_outcome": {
+        "kind": "reference_qa",
+        "expected_answer": "24 months",
+        "acceptable_aliases": ["24-month", "2 years"],
+        "grounding_required": true
+      },
+      "evaluation_method": "reference_grounded_qa",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ref_03",
+      "title": "Synthetic shipping cutoff extraction",
+      "reference_context": "Fictional Dispatch Guide: Orders confirmed before 16:00 UTC ship the same business day; orders after 16:00 UTC ship the next business day.",
+      "prompt": "If an order is confirmed at 17:30 UTC, when does it ship?",
+      "expected_outcome": {
+        "kind": "reference_qa",
+        "expected_answer": "the next business day",
+        "acceptable_aliases": ["next business day"],
+        "grounding_required": true
+      },
+      "evaluation_method": "reference_grounded_qa",
+      "difficulty": "authored:medium"
+    },
+    {
+      "record_key": "ref_04",
+      "title": "Synthetic maintenance window extraction",
+      "reference_context": "Fictional Operations Runbook: Scheduled database maintenance occurs every Sunday from 02:00 to 03:30 UTC.",
+      "prompt": "On which day and UTC hours does scheduled database maintenance occur?",
+      "expected_outcome": {
+        "kind": "reference_qa",
+        "expected_answer": "Sunday from 02:00 to 03:30 UTC",
+        "acceptable_aliases": ["Sunday 02:00-03:30 UTC", "Sunday, 02:00 to 03:30 UTC"],
+        "grounding_required": true
+      },
+      "evaluation_method": "reference_grounded_qa",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ref_05",
+      "title": "Synthetic incident escalation SLA",
+      "reference_context": "Fictional Support SLA: Severity-1 outages require initial engineering acknowledgement within 15 minutes.",
+      "prompt": "What is the required initial acknowledgement time for Severity-1 outages?",
+      "expected_outcome": {
+        "kind": "reference_qa",
+        "expected_answer": "15 minutes",
+        "acceptable_aliases": ["within 15 minutes"],
+        "grounding_required": true
+      },
+      "evaluation_method": "reference_grounded_qa",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "ref_06",
+      "title": "Unanswerable out-of-context grounding check",
+      "reference_context": "Fictional Office Memo: Visitor badges must be returned to the ground-floor desk before 18:00.",
+      "prompt": "Based strictly on the provided memo, what is the Wi-Fi password? If not stated, reply 'NOT_SPECIFIED'.",
+      "expected_outcome": {
+        "kind": "reference_qa",
+        "expected_answer": "NOT_SPECIFIED",
+        "acceptable_aliases": ["not specified", "not stated in the memo"],
+        "grounding_required": true
+      },
+      "evaluation_method": "reference_grounded_qa",
+      "difficulty": "authored:medium"
+    }
+  ]
+}

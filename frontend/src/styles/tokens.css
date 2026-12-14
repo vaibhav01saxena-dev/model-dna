@@ -1,0 +1,141 @@
+/* Design tokens for Model DNA — The Research Atelier
+ * Default: Warm Archival Ivory Light Theme
+ * Optional (via Settings): Midnight Blue-Black Dark Theme ([data-theme="midnight"])
+ */
+
+:root,
+:root[data-theme="ivory"] {
+  color-scheme: light;
+
+  /* Archival Paper & Warm Stone Surfaces */
+  --color-bg-canvas: #f7f3eb;
+  --color-bg-surface: #fffdf8;
+  --color-bg-subtle: #efe9dc;
+  --color-bg-code: #f2ece0;
+  --color-bg-nav: #f1ece1;
+  --color-bg-nav-hover: #e7e0d2;
+  --color-bg-nav-active: #e3dac8;
+
+  /* Archival Ink Hierarchy */
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #575049;
+  --color-text-muted: #787066;
+  --color-text-on-dark: #1c1917;
+  --color-text-on-dark-muted: #575049;
+
+  /* Hairline & Frame Borders */
+  --color-border-default: #ddd4c3;
+  --color-border-strong: #c5baa6;
+  --color-border-nav: #ddd4c3;
+
+  /* Muted Burnished Copper Accent */
+  --color-accent: #a85020;
+  --color-accent-hover: #8f4219;
+  --color-accent-ink: #fffdf8;
+  --color-accent-cyan: #264b6e;
+  --color-accent-subtle: rgba(168, 80, 32, 0.09);
+  --color-accent-border: rgba(168, 80, 32, 0.34);
+
+  /* Editorial Comparative Series Palette */
+  --color-series-1: #a85020;
+  --color-series-2: #264b6e;
+  --color-series-3: #4d6b4a;
+  --color-series-4: #6e4b7e;
+
+  /* Restrained Semantic Ink Colors */
+  --color-status-ok: #26603b;
+  --color-status-ok-bg: #edf6f0;
+  --color-status-ok-border: #a7d2b6;
+
+  --color-status-warn: #8d5811;
+  --color-status-warn-bg: #fcf5e4;
+  --color-status-warn-border: #e3c27f;
+
+  --color-status-err: #9c2f2b;
+  --color-status-err-bg: #fbedec;
+  --color-status-err-border: #e4a6a3;
+
+  --color-status-muted: #575049;
+  --color-status-muted-bg: #efe9dc;
+
+  /* Editorial Typography */
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Times, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Spacing & Shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-drawer: 8px 0 28px rgba(28, 25, 23, 0.14);
+
+  /* Layout */
+  --drawer-width: 268px;
+  --topbar-height: 52px;
+}
+
+:root[data-theme="midnight"] {
+  color-scheme: dark;
+
+  /* Midnight Blue-Black Editorial Surfaces */
+  --color-bg-canvas: #0a0f1a;
+  --color-bg-surface: #101726;
+  --color-bg-subtle: #182235;
+  --color-bg-code: #070b14;
+  --color-bg-nav: #0d1320;
+  --color-bg-nav-hover: #161f33;
+  --color-bg-nav-active: #1d283f;
+
+  /* Warm Archival Ivory Ink on Midnight */
+  --color-text-primary: #ece8df;
+  --color-text-secondary: #a1abbe;
+  --color-text-muted: #7b869c;
+  --color-text-on-dark: #ece8df;
+  --color-text-on-dark-muted: #a1abbe;
+
+  /* Borders */
+  --color-border-default: #1f2b3e;
+  --color-border-strong: #2e3f59;
+  --color-border-nav: #1f2b3e;
+
+  /* Warm Copper-Amber Accent */
+  --color-accent: #d68245;
+  --color-accent-hover: #e29258;
+  --color-accent-ink: #0a0f1a;
+  --color-accent-cyan: #689fd4;
+  --color-accent-subtle: rgba(214, 130, 69, 0.13);
+  --color-accent-border: rgba(214, 130, 69, 0.36);
+
+  /* Comparative Series Palette */
+  --color-series-1: #d68245;
+  --color-series-2: #689fd4;
+  --color-series-3: #7cb384;
+  --color-series-4: #b48ce2;
+
+  /* Restrained Semantic Ink Colors */
+  --color-status-ok: #59b879;
+  --color-status-ok-bg: rgba(89, 184, 121, 0.12);
+  --color-status-ok-border: rgba(89, 184, 121, 0.34);
+
+  --color-status-warn: #e0a646;
+  --color-status-warn-bg: rgba(224, 166, 70, 0.13);
+  --color-status-warn-border: rgba(224, 166, 70, 0.36);
+
+  --color-status-err: #e56b65;
+  --color-status-err-bg: rgba(229, 107, 101, 0.12);
+  --color-status-err-border: rgba(229, 107, 101, 0.36);
+
+  --color-status-muted: #a1abbe;
+  --color-status-muted-bg: rgba(161, 171, 190, 0.1);
+
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.32);
+  --shadow-drawer: 8px 0 32px rgba(0, 0, 0, 0.45);
+}

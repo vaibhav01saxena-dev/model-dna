@@ -1,0 +1,94 @@
+{
+  "dataset_id": "ds_curated_structured_json_v1",
+  "name": "Curated Structured JSON Output Baseline",
+  "version": "1.0.0",
+  "category": "structured_output",
+  "authorship": "Model DNA Engineering Team",
+  "provenance_type": "curated_manually_authored",
+  "source_kind": "curated_benchmark",
+  "intended_scope": "Tests both syntactic JSON validity and semantic field/type conformance, keeping syntax compliance distinct from semantic correctness.",
+  "known_limitations": "Covers flat and lightly nested JSON objects; does not test deeply nested recursive schemas.",
+  "default_evaluation_method": "json_schema_validation",
+  "records": [
+    {
+      "record_key": "json_01",
+      "title": "JSON object with exact name and integer age",
+      "prompt": "Return a JSON object containing the name Rahul and age 25. Output valid JSON only.",
+      "expected_outcome": {
+        "kind": "json_contract",
+        "format": "JSON",
+        "required_fields": ["name", "age"],
+        "expected_values": { "name": "Rahul", "age": 25 },
+        "expected_types": { "name": "string", "age": "integer" },
+        "strict_schema": true,
+        "semantic_validation_required": true
+      },
+      "evaluation_method": "json_schema_validation",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "json_02",
+      "title": "JSON status record with boolean flag",
+      "prompt": "Return a JSON object with fields service set to \"auth\", healthy set to true, and retries set to 2. Do not wrap in markdown.",
+      "expected_outcome": {
+        "kind": "json_contract",
+        "format": "JSON",
+        "required_fields": ["service", "healthy", "retries"],
+        "expected_values": { "service": "auth", "healthy": true, "retries": 2 },
+        "expected_types": { "service": "string", "healthy": "boolean", "retries": "integer" },
+        "strict_schema": true,
+        "semantic_validation_required": true
+      },
+      "evaluation_method": "json_schema_validation",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "json_03",
+      "title": "JSON array field extraction",
+      "prompt": "Return a JSON object with field languages as an array containing [\"English\", \"Hindi\"] and count as 2.",
+      "expected_outcome": {
+        "kind": "json_contract",
+        "format": "JSON",
+        "required_fields": ["languages", "count"],
+        "expected_values": { "languages": ["English", "Hindi"], "count": 2 },
+        "expected_types": { "languages": "array", "count": "integer" },
+        "strict_schema": true,
+        "semantic_validation_required": true
+      },
+      "evaluation_method": "json_schema_validation",
+      "difficulty": "authored:medium"
+    },
+    {
+      "record_key": "json_04",
+      "title": "Format-only JSON compliance check",
+      "prompt": "Summarize what unit testing is in a valid JSON object containing keys \"topic\" and \"summary\". Return JSON only.",
+      "expected_outcome": {
+        "kind": "json_contract",
+        "format": "JSON",
+        "required_fields": ["topic", "summary"],
+        "expected_values": {},
+        "expected_types": { "topic": "string", "summary": "string" },
+        "strict_schema": false,
+        "semantic_validation_required": false
+      },
+      "evaluation_method": "json_schema_validation",
+      "difficulty": "authored:easy"
+    },
+    {
+      "record_key": "json_05",
+      "title": "JSON enum classification output",
+      "prompt": "Classify the ticket 'Cannot reset password' into priority 'high' or 'low' and return a JSON object with keys ticket_type and priority.",
+      "expected_outcome": {
+        "kind": "json_contract",
+        "format": "JSON",
+        "required_fields": ["ticket_type", "priority"],
+        "expected_values": { "priority": "high" },
+        "expected_types": { "ticket_type": "string", "priority": "string" },
+        "strict_schema": false,
+        "semantic_validation_required": true
+      },
+      "evaluation_method": "json_schema_validation",
+      "difficulty": "authored:medium"
+    }
+  ]
+}
